@@ -1,0 +1,24 @@
+services:
+  # Python/Java/Node/Go/Rust/Docker web service
+  - type: web
+    name: portfolio-backend
+    env: docker
+    # ERROR FIX: This tells Render to look inside the 'backend' folder
+    rootDirectory: backend
+    plan: free
+    branch: main
+    # Ensure we use the Docker environment
+    runtime: docker
+    envVars:
+      - key: SUPABASE_DB_URL
+        sync: false
+      - key: SUPABASE_DB_USER
+        sync: false
+      - key: SUPABASE_DB_PASSWORD
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
